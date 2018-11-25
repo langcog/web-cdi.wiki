@@ -11,7 +11,7 @@
 4. The _administer_new_participant_ function will extract record ID from parameter (which is obscured to some extent to prevent abuse) and search for the corresponding subject ID in webcdi. There are 3 cases:
 * No administrations. This means participant is clicking the link for the first time. Webcdi will ping Wordful and create new administration. Participant will be redirected to that link.
 * Exactly 1 administration. If the query param "final_cdi" is in the URL, then webcdi will create new administration, as this indicates that participant is clicking on link to final CDI for the first time. If this query param is not present, then participant is simply continuing the initial CDI. 
-* more than 1 administrations. Participant is continuing final CDI. 
+* more than 1 administration. Participant is continuing final CDI. 
 
 ## Payment
 
