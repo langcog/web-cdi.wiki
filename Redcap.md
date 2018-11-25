@@ -1,5 +1,7 @@
 # Documentation
 
+https://redcap.stanford.edu/
+
 ## Set Up
 Redcap has a concept Instruments and Events, and designating these events to individual instruments (all done through "Edit Instruments" on redcap. We actually use each instrument to send emails to the participant, and we're only able to send conditional emails when we designate events. The Instruments are the following:
 
