@@ -2,6 +2,8 @@
 
 ## Workflow
 
+_Note: the name of the study on webcdi.stanford.edu must be called "Wordful Study (Official)"_
+
 1. Participant clicks on survey [link](https://redcap.stanford.edu/surveys/index.php?s=C9KPK3RYKL) (link may change in the future)
 
 2. Participant supplies name & email address
