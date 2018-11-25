@@ -2,7 +2,7 @@
 
 ## Workflow
 
-_Note: the name of the study on webcdi.stanford.edu must be called "Wordful Study (Official)" This is name used in redcap for redirecting and by webcdi for payment special cases._ 
+_Note: the name of the study on webcdi.stanford.edu must be called "Wordful Study (Official)" This is the name used in redcap for redirecting participants and by webcdi for payment special cases._ 
 
 1. Participant clicks on survey [link](https://redcap.stanford.edu/surveys/index.php?s=C9KPK3RYKL) (link may change in the future)
 
