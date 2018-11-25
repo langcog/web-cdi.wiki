@@ -18,6 +18,6 @@ Sent immediately once consent form is submitted. This contains link to webcdi wh
 Sent a month after initial CDI email. Contains a query parameter "final_cdi=true". Link also hardcodes researcher / study, with record ID / email being filled in by redcap.  
 
 ## Configuration
-Go to Edit instruments -> Automated invitations -> Modify to change the timing in between emails. If you want to test, you'll most likely have emails sent immediately after consent form is filled. For the real thing, have them spaced about a week apart. 
+Go to Edit instruments -> Automated invitations -> Modify to change the timing in between emails. If you want to test, you'll most likely have emails sent immediately after consent form is submitted. For the real thing, have them spaced about a week apart. 
 
 Change links if you want to test on webcdi-dev.stanford.edu first. 
