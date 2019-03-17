@@ -1,5 +1,6 @@
 
 Add language to webcdi/static/json/instruments.json (this is the data that populates the researcher_UI_instrument table)
+
 Add csv with items to webcdi/cdi_form_csv. Remember to format the name of the csv correctly
 Add meta json file to webcdi/cdi_forms/form_data. This is used to describe the form sections
 Create internationalization / localization files in webcdi/locale
