@@ -1,9 +1,9 @@
 In order to do this, you must ssh into the webcdi "base" instance, and from there deploy to the development or production servers. Here is the host info for the base server:
 
-Host web-cdi 
-HostName 52.32.108.131 
-User ubuntu 
-IdentityFile ~/.ssh/web-cdi_011017.pem
+* Host web-cdi 
+* HostName 52.32.108.131 
+* User ubuntu 
+* IdentityFile ~/.ssh/web-cdi_011017.pem
 
 NOTE: You will need to get the IdentifyFile from someone.  (Alessandro and Henry have it - I do not know who else does).
 
