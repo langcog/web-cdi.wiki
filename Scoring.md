@@ -1,0 +1,64 @@
+# Scoring
+The scoring is done by simple addition.  Each response meeting the criteria set for a specific Title (I know this language is awkward but it corresponds to the code) will add 1 to the result.  It allows specific questions to be included in multiple Titles. It also allows multiple responses for a specific question to be included in a single Title.
+
+To implement scoring you must provide a scoring json file which specifies the Title, Category and Measures to be used.  Where the Category does not correspond to an item_type within the csv file containing the questions, you must also include a column called scoring_category which holds the Category.
+
+Consider this extract from the English_WG_scoring.json.
+
+ {
+         "title" : "First Gestures",
+         "category" : "gestures_first",
+         "measure" : "sometimes;often"
+     },
+     {
+         "title" : "Games Gestures",
+         "category" : "gestures_games",
+         "measure" : "yes"
+     },
+     {
+         "title" : "Early Gestures",
+         "category" : "gestures_first;gestures_games",
+         "measure" : "sometimes;often;yes"
+     },
+     {
+         "title" : "Object Gestures",
+         "category" : "gestures_objects",
+         "measure" : "yes"
+     },
+     {
+         "title" : "Adult Gestures",
+         "category" : "gestures_adults",
+         "measure" : "yes"
+     },
+     {
+         "title" : "Parent Gestures",
+         "category" : "gestures_parents",
+         "measure" : "yes"
+     },
+     {
+         "title" : "Later Gestures",
+         "category" : "gestures_parents;gestures_adults;gestures_objects",
+         "measure" : "yes"
+     },
+     {
+         "title" : "Total Gestures",
+         "category" : "gestures_parents;gestures_adults;gestures_objects;gestures_first;gestures_games",
+         "measure" : "sometimes;often;yes"
+     }
+
+Within each set of curly brackets ( {} ) is the definition to calculate a single score.  Each set contains the 3 fields `title`, `category` and `measure`.  
+
+`title` provides the name that will be used for the score - it must be unique for the file.  
+
+`category` is the item_type or scoring_category from the csv file that is to be used.  If you want to use more than 1, separate them with a semi-colon (;).  An example of using multiple `category`s is the last set in the example which is called Total Gestures and uses 5 different categories.
+
+`measure` is the responses that are acceptable for the score to be incremented.  With the example of Total Gestures, any response of sometimes, often or yes against any of the categories will result in the score being incremented by 1.
+
+
+
+# For the developer
+There is a field in `cdi_forms.instrument_forms` called `scoring_category`. This is used to specify the scoring category.  This value is included in the csv data files held in `cdi_form_csv`.  If a `scoring_category` column is not included, then the `item_type` is used instead.
+
+A new table has been created in `researcher_ui.instrumentscore`. This table has a foreign key link to `research_ui.instrument` and includes `title`, `category` and `measure` fields. The `title` is the string that will show in the downloaded data file, the `category` is a semi-colon delimited list of categories (as specified in `cdi_forms.instrument_forms.scoring_category` and `measure` is a semi-colon delimited list of answers that will be used to increment the score.
+
+`researcher_ui.instrumentscore` is populated by running `manage.py populate_scoring`.  This program reads json files found in `cdi_forms.scoring` directory.  The json file contains the `title`, `category` and `measure` for each score to be created. In order to associate the correct json file with the correct instrument, the field `scoring_json` in `instruments.json` specifies the path to the scoring mechanism to use for each instrument.
