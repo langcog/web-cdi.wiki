@@ -64,6 +64,8 @@ Within each set of curly brackets ( {} ) is the definition to calculate a single
 
 `measure` is the responses that are acceptable for the score to be incremented.  With the example of Total Gestures, any response of sometimes, often or yes against any of the categories will result in the score being incremented by 1.
 
+## Amendment
+A new, optional, item has been added to the json file. `kind` specifies the type of summary reporting to be provided.  It defaults to `count` which sums the scores as described above.  It can also be `list`, which will produce a list of responses (this is useful for where the respondent has type in sentences).
 
 
 # For the developer
