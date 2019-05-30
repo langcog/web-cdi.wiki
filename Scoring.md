@@ -8,45 +8,55 @@ Consider this extract from the English_WG_scoring.json.
  {
          "title" : "First Gestures",
          "category" : "gestures_first",
-         "measure" : "sometimes;often"
+         "measure" : "sometimes;often",
+         "order" : 1
      },
      {
          "title" : "Games Gestures",
          "category" : "gestures_games",
-         "measure" : "yes"
+         "measure" : "yes",
+         "order" : 2
      },
      {
          "title" : "Early Gestures",
          "category" : "gestures_first;gestures_games",
-         "measure" : "sometimes;often;yes"
+         "measure" : "sometimes;often;yes",
+         "order" : 3
      },
      {
          "title" : "Object Gestures",
          "category" : "gestures_objects",
-         "measure" : "yes"
+         "measure" : "yes",
+         "order" : 4
      },
      {
          "title" : "Adult Gestures",
          "category" : "gestures_adults",
-         "measure" : "yes"
+         "measure" : "yes",
+         "order" : 5
      },
      {
          "title" : "Parent Gestures",
          "category" : "gestures_parents",
-         "measure" : "yes"
+         "measure" : "yes",
+         "order" : 6
      },
      {
          "title" : "Later Gestures",
          "category" : "gestures_parents;gestures_adults;gestures_objects",
-         "measure" : "yes"
+         "measure" : "yes",
+         "order" : 7
      },
      {
          "title" : "Total Gestures",
          "category" : "gestures_parents;gestures_adults;gestures_objects;gestures_first;gestures_games",
-         "measure" : "sometimes;often;yes"
+         "measure" : "sometimes;often;yes",
+         "order" : 8
      }
 
-Within each set of curly brackets ( {} ) is the definition to calculate a single score.  Each set contains the 3 fields `title`, `category` and `measure`.  
+Within each set of curly brackets ( {} ) is the definition to calculate a single score.  Each set contains the 3 fields `title`, `category`, `measure` and `order`.
+
+`order` specifies the order they will appear in the data analysis.  
 
 `title` provides the name that will be used for the score - it must be unique for the file.  
 
