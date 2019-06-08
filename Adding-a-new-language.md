@@ -38,6 +38,8 @@ Run `webcdi/manage.py migrate`.  This will popluate the choice fields.
 
 On server, run `webcdi/manage.py populate_instrument -l Spanish`. This will add a row to the researcher_UI_instrument table. File can be found at webcdi/researcher_UI/management/commands/populate_instrument.py
 
+On server, run `webcdi/manage.py populate_scoring -l Spanish`. This will add rows to the `research_ui_instrumentscore` table. File can be found at webcdi/research_UI/management/commands/populate_scoring.py
+
 On server, run `webcdi/manage.py populate_items -l Spanish`. This will add rows to the cdi_forms_instrument_forms table. File can be found at webcdi/cdi_forms/management/commands/populate_items.py
 
 Allocate permissions to this instrument through the admin interface (home -> Users -> (pick User) -> Researchers section -> “Instruments this researcher has access to”
