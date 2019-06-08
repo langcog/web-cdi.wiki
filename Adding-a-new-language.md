@@ -36,11 +36,15 @@ Run `webcdi/manage.py makemigrations`.  This will produce a new migration in `cd
 
 Run `webcdi/manage.py migrate`.  This will popluate the choice fields.
 
+Edit `cdi_forms/static/data_csv/word_categories.csv` and add the relevant forms and translations.
+
 On server, run `webcdi/manage.py populate_instrument -l Spanish`. This will add a row to the researcher_UI_instrument table. File can be found at webcdi/researcher_UI/management/commands/populate_instrument.py
 
 On server, run `webcdi/manage.py populate_scoring -l Spanish`. This will add rows to the `research_ui_instrumentscore` table. File can be found at webcdi/research_UI/management/commands/populate_scoring.py
 
 On server, run `webcdi/manage.py populate_items -l Spanish`. This will add rows to the cdi_forms_instrument_forms table. File can be found at webcdi/cdi_forms/management/commands/populate_items.py
+
+Run `webcdi/manage.py collectstatic` to add the new static files (namely word_categories.csv) so that the results tables show for respondents.
 
 Allocate permissions to this instrument through the admin interface (home -> Users -> (pick User) -> Researchers section -> “Instruments this researcher has access to”
 
