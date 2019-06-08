@@ -5,6 +5,8 @@ Add csv with items to `webcdi/cdi_form_csv`. Remember to format the name of the 
 
 Add meta json file to `webcdi/cdi_forms/form_data`. This is used to describe the form sections
 
+Add scoring json to `webcdi/cdi_forms/scoring`.  This is used to describe scoring to be done.  See https://github.com/langcog/web-cdi/wiki/Scoring for more information.
+
 Create internationalization / localization files in webcdi/locale
 
 Run `django-admin.py makemessages -l fr` to create .po files (example for french)
