@@ -23,6 +23,17 @@ In cdi_base.html, you may also want to add the appropriate time format (around l
 
 Example: if ("{{language}}" == 'French (Quebec)') {var due_date_local = moment(due_date_utc).local().locale('fr_CA').format("lll");}
 
+In `webcdi/settings.py` find LANGUAGES and add the relevant language, for example `('fr-ca', _('French (Quebec)')),`.
+
+In `cdi_forms/views.py` around line 287 add the language to get the right choices, for example `elif administration_instance.study.instrument.language == 'Dutch':
+            field_values += ['choices__choice_set_nl']`
+
+Add the language to `cdi_forms_csv>choice_options.csv` with appropriate translations.
+
+Run `webcdi/manage.py makemigrations`.  This will produce a new migration in `cdi_forms/migrations`.  Edit the new file to include `updateChoiceModel`.  Use migration `0056_choices_choice_set_nl.py` as a template.
+
+Run 'webcdi/manage.py migrate`.  This will popluate the choice fields.
+
 On server, run “webcdi/manage.py populate_instrument -l Spanish”. This will add a row to the researcher_UI_instrument table. File can be found at webcdi/researcher_UI/management/commands/populate_instrument.py
 
 On server, run “webcdi/manage.py populate_items -l Spanish”. This will add rows to the cdi_forms_instrument_forms table. File can be found at webcdi/cdi_forms/management/commands/populate_items.py
