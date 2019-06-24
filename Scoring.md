@@ -67,6 +67,18 @@ Within each set of curly brackets ( {} ) is the definition to calculate a single
 ## Amendment
 A new, optional, item has been added to the json file. `kind` specifies the type of summary reporting to be provided.  It defaults to `count` which sums the scores as described above.  It can also be `list`, which will produce a list of responses (this is useful for where the respondent has type in sentences).
 
+## Benchmarking
+Benchmarking works through csv files held in cdi_forms>form_data>benchmarking.  The csv files held here are specified within `instruments.json` using the key `benchmark` followed by the file location, for example: `"benchmark" : "cdi_forms/form_data/benchmarking/English_WG_benchmark.csv"`
+
+The file structure is as follows:
+The header row contains: title,percentile,age,raw_score,raw_score_boy,raw_score_girl
+Each subsequent row contains the values for the particular benchmark, so if you have benchmarks every 5% you will have 20 rows for a single measure.  The title must match exactly the scoring title within the scoring json file for this instrument.
+
+If there are NO unisex scores available for a specific measure, raw_score should be set to 9999.
+If there is only a single measurement for each age category, for example you are showing the average score achieved at this age rather than the percentile, then the percentile value is set to 999.
+
+Examples of the above 2 can be found in English_WG (Phrases) and English_WS (Combining) respectively.
+
 
 # For the developer
 There is a field in `cdi_forms.instrument_forms` called `scoring_category`. This is used to specify the scoring category.  This value is included in the csv data files held in `cdi_form_csv`.  If a `scoring_category` column is not included, then the `item_type` is used instead.
