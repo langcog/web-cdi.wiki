@@ -15,7 +15,7 @@ The second folder (webcdi-backup) contains the deploy script. In order to deploy
 `bash eb_deploy.sh web-cdi-prod2`
 
 and to deploy to dev you run:
-`bash eb_deploy.sh web-cdi-dev6`
+`bash eb_deploy.sh web-cdi-dev8`
 
 To access admin you will need to obtain an admin username and password from a current admin user.
 
