@@ -356,3 +356,12 @@ A complete example is given below.  2 forms are used.  We gather the background 
 }
 ]
 ```
+
+# Confirmation Questions
+Three fields have been added to allow confirmation of data being entered, namely, `mother_yob_confirmation`, `birth_weight_confirmation_lb` and `birth_weight_confirmation_kg`.  The `mother_yob_confirmation` and appropriate weight field should be in the `instrument_form_front.json` file.  These fields will then be displayed if, and only if, the checkbox 'Would you like participants to answer the confirmation questions(only available when split background information forms are used)' is ticked.
+
+# Sibling Data
+Though not part of the standard form, a couple of new fields have been added which can be added to the background forms.  These are `sibling_boolean`, `sibling_count` and `sibling_data`.  `sibling_boolean` is a boolean field defining if the child has siblings, if so `sibling_count` and sibling_data` should be enabled.  `sibling_count` is an integer field containing the number of siblings and `sibling_data` is a text field in which the participant enters the sex and age of the siblings.
+
+
+
