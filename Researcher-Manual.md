@@ -10,6 +10,11 @@ A Technical Manual for Users of Web-CDI
 2. [Download Data](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel)
 3. [Update Study ](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#update-study)
 4. [Delete Study](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#delete-study)
+* [Data Panel](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#data-panel)
+1. [Re-administer Participants](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#re-administer-participant)
+2. [Download Selected Data](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#download-selected-data)
+3. [Delete Selected Data](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#delete-selected-data)
+4. [Table of Administrations](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#table-of-administrations)
 
 ## Register a Researcher Account
 Register for an account at [https://webcdi.stanford.edu/registration/register/](https://webcdi.stanford.edu/registration/register/)
@@ -82,3 +87,17 @@ This works exactly the same way as [Download](https://github.com/langcog/web-cdi
 ### Delete Selected Data
 This will delete the administrations ticked.  A modal will pop up asking you to confirm.  Once confirmed the data is deleted.  Please be certain you want to delete the data before progressing.
 
+### Table of Administrations
+The table shows key information about the administration.  There are the following columns:
+* **checkbox:** The checkbox is used in association with the buttons within the Data Panel.
+* **Subject id:** This is an unique identifier for the participant within the study.  It can be automatically generated (which you can later modify) or specified through one of the fields in  [Add Participant](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#add-participant).  If you click on the link a modal will open allowing you to change the subject id.  It will change for all administrations of the participant.  It must be unique in the study.
+* **Local lab id:** this field in normally blank but provided to allow local ids to be added as convenient
+* **Administration number:** for longitudinal studies specifies the order of the completed administrations for each participant.
+* **Link:** provides a link to the administration.  This will go to the final page if the administration is complete, the expiration page if the Expiration date has passed or the current position in the administration if it is part completed.
+* **Completed:** specifies whether or not the full administration has been completed
+* **Completed Background Info (P1):** specifies if the front page background information has been completed.  P1 is specified because with some instruments there is a Page 2 provide upon completion of the administration.
+* **Completed Survey:** Note: this will only show if the Background Information is captured over split forms - for more information see [Bespoke Background Information](https://github.com/langcog/web-cdi/wiki/Bespoke-Background-Information).  This field tells you if all the assessment questions have been answered.  If this is ticked but the Completed column is not ticked then the participant did not complete the final Background Information page.
+* **Expiration date:** date and time when the administration must be completed
+* **Last modified:** date and time of last update to the administration
+* **Creation date:** date and time the administration was created
+* **Participant opted out of broader sharing:** defaults to None (unknown). The researcher can edit this field by clicking on it.  A new window will open and you will be able to select from the options Unknown, Yes, No.  If Yes is selected the participants data will not be shared with other Researchers.
