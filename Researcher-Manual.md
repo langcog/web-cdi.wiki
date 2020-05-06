@@ -5,7 +5,9 @@ A Technical Manual for Users of Web-CDI
 * [Register a Researcher Account](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#register-a-researcher-account)
 * [Logging In](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#logging-in)
 * [Create New Study](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#new-study)
-
+* [Study Panel](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel)
+1. [Add Participant](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel)
+2. [Download Data](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel)
 
 ## Register a Researcher Account
 Register for an account at [https://webcdi.stanford.edu/registration/register/](https://webcdi.stanford.edu/registration/register/)
