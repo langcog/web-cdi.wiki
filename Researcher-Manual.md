@@ -1,6 +1,12 @@
 # Administering the MacArthur-Bates Communicative Development Inventories online
 A Technical Manual for Users of Web-CDI
 
+## Table of Contents
+* [Register a Researcher Account](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#register-a-researcher-account)
+* [Logging In](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#logging-in)
+* [Create New Study](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#new-study)
+
+
 ## Register a Researcher Account
 Register for an account at [https://webcdi.stanford.edu/registration/register/](https://webcdi.stanford.edu/registration/register/)
 
@@ -11,7 +17,7 @@ Go to the [home page](https://webcdi.stanford.edu/) and click on Researcher Logi
 
 You will be able to see 2 sections: a User section and a Study section.  The Study section has a drop down list which contains all your active studies.  It will be empty if this is the first time you've logged in.  
 
-## New Study
+## Create New Study
 Select New Study and a Add New Study modal will pop up with the following fields:
 * **Study Name (required)**: a name for you to identify the study
 * **Instrument (required)**: a drop down list of the different Instruments you have access to for your Studies
@@ -31,3 +37,23 @@ Select New Study and a Add New Study modal will pop up with the following fields
 * **Provide redirect button at completion of study? :** If selected, a redirect button will appear on the completion page of the administration allowing the participant to be redirected to a url of you choice.  You must complete this url in the field that will open beneath this field, "Please enter URL".  
 * **Please enter URL :** Field containing the redirect URL to be used on completion of the administration.  It must be a complete URL, eg https://www.example.com
 * **Capture the Prolific Id for the participant? :** If selected background information will have a field for the participants Prolific Id.  Furthermore, the Add Participant modal will include a link you can put in Prolific to automatically load your study with their Prolific Id.  When selecting this field, you should also select the "Provide redirect button at completion of the study" and enter the Prolific redirect URL with completion code so the participant can claim their reward.
+
+## Study Panel
+Once you have either selected a Study from the drop down or created a New Study, 4 button will appear in the Study Section, namely Add Participant, Download Data, Update Study and Delete Study.  You will also see a new section, Data, which we cover later.
+
+### Add Participant
+Clicking on the Add Participant button will pop up the Administer new subjects modal.  There are 4 sections (5 is Prolific is selected in the New Study or Update Study sections).  These are:
+* **New Subject Ids :** Here you can add a list of subject ids and when pressing submit, administrations for these subject ids will be created.  You will see these new administrations in the Data section on the Researcher Interface.  You will be able to send the link for these administrations to specific participants by clicking the 'link' field in the administrations row and send the participant the url which is opened.
+* **Number of IDd to Autogenerate :** self explanatory.  You can again send specific urls to participants as described above
+* **Uploads a CSV of Subject IDs :"" self explanatory, but ensure you select whether or not there is a header row.
+* **Single Reusable Link:** If you send this link to participants, once they have completed the first page of background information, a new administration will automatically be created.  You can send the same link to as many participants as you want and a new administration will be created for each.
+* **Prolific Link:** If you are using Prolific to source participants, this field provides a link for you to copy into your Prolific.co account for participants to click.  It will automatically capture their Prolific ID.
+
+### Download Data
+The download data button provides a dropdown with 4 options:
+* **Download Data (CSV format):** This will download all administrations in the study (at least 1 must be complete) providing both the background information provided, all individual answers and the category and benchmark scoring as described in [Scoring & Benchmarking](https://github.com/langcog/web-cdi/wiki/Scoring-&-Benchmarking).
+* **Download Data (CSV format):** This will download all administrations in the study (at least 1 must be complete) providing both the background information provided and the category and benchmark scoring as described in [Scoring & Benchmarking](https://github.com/langcog/web-cdi/wiki/Scoring-&-Benchmarking).
+* **Download Data (CDI scoring format):** This button will create and download a zip file which will include a single file for each administration.  Each file will include the raw data for the administration
+* **Download Dictionary (CSV format):** Downloads the data used to administer the Study administration
+
+
