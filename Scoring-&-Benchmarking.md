@@ -5,6 +5,7 @@ To implement scoring you must provide a scoring json file which specifies the Ti
 
 Consider this extract from the English_WG_scoring.json.
 
+```
  {
          "title" : "First Gestures",
          "category" : "gestures_first",
@@ -53,6 +54,7 @@ Consider this extract from the English_WG_scoring.json.
          "measure" : "sometimes;often;yes",
          "order" : 8
      }
+```
 
 Within each set of curly brackets ( {} ) is the definition to calculate a single score.  Each set contains the 3 fields `title`, `category`, `measure` and `order`.
 
@@ -66,6 +68,30 @@ Within each set of curly brackets ( {} ) is the definition to calculate a single
 
 ## Amendment
 A new, optional, item has been added to the json file. `kind` specifies the type of summary reporting to be provided.  It defaults to `count` which sums the scores as described above.  It can also be `list`, which will produce a list of responses (this is useful for where the respondent has type in sentences).
+
+## Complex Scoring
+Perhaps an exaggeration of title, but complex scoring allows different responses to get a different score (rather than simply 1.  Should complex scoring be required, we add "scores" to sections where the complex score is to be used and for each measure we specify it's score in a "key", "value" list.  For example, if we wanted "understands" to score 1 and "produces" to score 2 in "Total Understood", then the dictionary for that section would look like: 
+
+```
+    {
+        "title" : "Total Understood",
+        "category" : "word",
+        "measure" : "understands;produces",
+        "order" : 1,
+        "scores" : [
+             {
+                  "key" : "understands",
+                  "value" : 1
+             },
+             {
+                  "key" : "produces",
+                  "value" : 2
+          }
+        ]
+    },
+```
+
+If the "scores" section is not included, 1 point is applied for every occurrance of items in the "measure" list.
 
 ## Benchmarking
 Benchmarking works through csv files held in cdi_forms>form_data>benchmarking.  The csv files held here are specified within `instruments.json` using the key `benchmark` followed by the file location, for example: `"benchmark" : "cdi_forms/form_data/benchmarking/English_WG_benchmark.csv"`
