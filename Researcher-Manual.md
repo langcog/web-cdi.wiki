@@ -8,6 +8,8 @@ A Technical Manual for Users of Web-CDI
 * [Study Panel](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel)
 1. [Add Participant](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel)
 2. [Download Data](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel)
+3. [Update Study ](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#update-study)
+4. [Delete Study](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#delete-study)
 
 ## Register a Researcher Account
 Register for an account at [https://webcdi.stanford.edu/registration/register/](https://webcdi.stanford.edu/registration/register/)
@@ -65,3 +67,18 @@ If you select the Update Study button you will get the Update Study modal pop up
 
 ### Delete Study
 Allows you to delete the study.  A pop up modal requesting confirmation will pop up.  Clicking ok will delete the Study AND ALL Administrations.  Only do this is you're really certain it is what you want!
+
+## Data Panel
+The Data section contains 3 buttons (Re-administer Participants, Download Selected Data and Delete Selected Data) and a table of the administrations created.
+
+### Re-administer Participant
+If you tick the checkboxes against a participant and the select the Re-administer Participants, and new Administration will be created with the same Subject Id and Local Lab Id as the selected participant, and with the Administration number incremented by 1.  Clicking the link field for this new Administration and sending it to the participant will allow them to complete the administration.  Background and previous response data will be prepopulated depending on the settings within the Update Study modal, field "Pre-fill data for longitudinal participants?*".
+
+You can tick many administrations on a page prior to clicking the Re-administer Participant button and it will create a new administration for each.  Administrations on different pages will require loading the new page prior to clicking the button.  For example, if you tick 2 rows on the first page, move to the second page and tick 3 then select the Re-administer Participants button, it will only create new administrations for the 3 rows ticked on the second page.
+
+### Download Selected Data
+This works exactly the same way as [Download](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#download-data), applying to only those items ticked.  They must be on a single page.
+
+### Delete Selected Data
+This will delete the administrations ticked.  A modal will pop up asking you to confirm.  Once confirmed the data is deleted.  Please be certain you want to delete the data before progressing.
+
