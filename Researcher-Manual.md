@@ -58,4 +58,10 @@ The download data button provides a dropdown with 4 options:
 * **Download Data (CDI scoring format):** This button will create and download a zip file which will include a single file for each administration.  Each file will include the raw data for the administration
 * **Download Dictionary (CSV format):** Downloads the data used to administer the Study administration
 
+### Update Study
+If you select the Update Study button you will get the Update Study modal pop up.  This is exactly the same as the [New Study modal](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#study-panel) except it includes two additional fields, namely:
+* **Gift Card Codes:** This is a list of comma separated Amazon gift card codes.  These codes take the format XXXX-XXXXXX-XXXX so if you wish to test, enter codes in this format.
+* **Amount per Card (in USD):** This is the amount per card that should be allocated as a gift to participants.
 
+### Delete Study
+Allows you to delete the study.  A pop up modal requesting confirmation will pop up.  Clicking ok will delete the Study AND ALL Administrations.  Only do this is you're really certain it is what you want!
