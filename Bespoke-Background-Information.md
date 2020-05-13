@@ -1,4 +1,3 @@
-Under Development
 # Bespoke Background Information Forms
 
 ## Introduction
@@ -44,9 +43,9 @@ The basic structure of the file is:
  }]
 ```
 
-1. "page" defines whether the following data is shown before or after the study questions
-2. "help_text" is html which will be shown at the top of the page to give extra instruction to participants
-3. "contents" holds the data to be displayed
+1. "`page`" defines whether the following data is shown before or after the study questions
+2. "`help_text`" is html which will be shown at the top of the page to give extra instruction to participants
+3. "`contents`" holds the data to be displayed
 4. "`fieldset`" is a title with a number of fields within it.
 5. "`fields`" is a list for fields included within the `fieldset` section.
 6. "`field`" is the name of a field within the BackgroundInfo table in the database.  If new fields are required they must be added to the database using `makemigrations` and `migrate`.
