@@ -53,11 +53,13 @@ You will need to create your database and user in Postgres and save the credenti
 Now, from the virtual environment, run `pip install -r requirements.txt`.  This will install all the required programs and apps.
 Next we create the database tables with `./webcdi/manage.py migrate`.
 And then we populate it with various forms and data with the following commands
-`./webcdi/manage.py populate_instrument`
-`./webcdi/manage.py populate_scoring`
-`./webcdi/manage.py populate_benchmark`
-`./webcdi/manage.py populate_choices`
-`./webcdi/manage.py populate_items`
+```
+./webcdi/manage.py populate_instrument
+./webcdi/manage.py populate_scoring
+./webcdi/manage.py populate_benchmark
+./webcdi/manage.py populate_choices
+./webcdi/manage.py populate_items
+```
 
 You will need an initial user so create a superuser
 `./webcdi/manage.py createsuperuser`
