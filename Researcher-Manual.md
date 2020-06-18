@@ -46,6 +46,7 @@ Select New Study and a Add New Study modal will pop up with the following fields
 * **Provide redirect button at completion of study? :** If selected, a redirect button will appear on the completion page of the administration allowing the participant to be redirected to a url of you choice.  You must complete this url in the field that will open beneath this field, "Please enter URL".  
 * **Please enter URL :** Field containing the redirect URL to be used on completion of the administration.  It must be a complete URL, eg https://www.example.com
 * **Capture the Prolific Id for the participant? :** If selected background information will have a field for the participants Prolific Id.  Furthermore, the Add Participant modal will include a link you can put in Prolific to automatically load your study with their Prolific Id.  When selecting this field, you should also select the "Provide redirect button at completion of the study" and enter the Prolific redirect URL with completion code so the participant can claim their reward.
+* **Allow participant to print their responses at end of Study?:** If selected the participant will have a button at the end of the study which will create a PDF of all their responses which they can download (if they choose to)
 
 ## Study Panel
 Once you have either selected a Study from the drop down or created a New Study, 4 button will appear in the Study Section, namely Add Participant, Download Data, Update Study and Delete Study.  You will also see a new section, Data, which we cover later.
