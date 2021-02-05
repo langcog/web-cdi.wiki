@@ -57,6 +57,7 @@ It is possible to limit/change the options available for certain fields.  For ex
         {
             "field" : "annual_income",
             "widget_type" : "Select",
+            "required" : "any string",
             "choices" : [
                 {
                     "key" : "",
@@ -84,6 +85,8 @@ It is possible to limit/change the options available for certain fields.  For ex
 As this example shows, `choices` is a list of `key`, `value` pairs.  The `key` is what will be stored within the database and the `value` is what will be shown to the user.  The `key` must meet the current criteria for the database field.  For example, the weight fields are float values so must be numbers, whereas ethnicity is a single character and must be a single character, while the annual_income field is a CharField(max_length=101) so can be a string up to 101 characters.
 
 When `choices` is used, an optional `widget_type` field can be included.  This specifies the type of Django widget that will be used on the field.  If no `widget_type` is specified, Django will apply the standard form field for the database field type.  Please note, this is not necessarily the field used in the standard form.
+
+When `required` is include it makes the form field required (ie the participant must complete it).  The field will default to not required if it is not included.
 
 ## Adding Help text
 We can add help text to a field with the keyword `help`.  This will then display below the field exactly as shown.  An example is given below
