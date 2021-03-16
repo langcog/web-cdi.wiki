@@ -30,6 +30,7 @@ You will be able to see 2 sections: a User section and a Study section.  The Stu
 Select New Study and a Add New Study modal will pop up with the following fields:
 * **Study Name (required)**: a name for you to identify the study
 * **Instrument (required)**: a drop down list of the different Instruments you have access to for your Studies
+* **Demographic**: a drop down list of the Demographic forms available for this instrument.  Some forms will split demographic data before and after the data gathering
 * **Age Ranger for Study (in months)**: this will auto-populate on selection of the Instrument to default age ranges, but you can then adjust it through use of the slider.  Children with age ranges outside the limits set here will not be able to progress past the background information pages of the administration
 * **#Days Before Expiration**: defaults to 14.  This is the number of days a participant has to complete the form
 * **Measurement units for birthweight (required)**: We can capture birthweight in lbs or kgs (the default is lbs).  If you are using the split background information forms, you must set this to the measurement unit specified within the form.  If you are using the default background information form, you can use either.
