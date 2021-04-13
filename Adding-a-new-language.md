@@ -27,9 +27,6 @@ Example: `if ("{{language}}" == 'French (Quebec)') {var due_date_local = moment(
 
 In `webcdi/settings.py` find LANGUAGES and add the relevant language, for example `('fr-ca', _('French (Quebec)')),`.
 
-In `cdi_forms/views.py` around line 287 add the language to get the right choices, for example `elif administration_instance.study.instrument.language == 'Dutch':
-            field_values += ['choices__choice_set_nl']`
-
 Add the language to `cdi_forms_csv>choice_options.csv` with appropriate translations.
 
 Run `webcdi/manage.py makemigrations`.  This will produce a new migration in `cdi_forms/migrations`.  Edit the new file to include `updateChoiceModel`.  Use migration `0056_choices_choice_set_nl.py` as a template.
