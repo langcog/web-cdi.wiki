@@ -13,6 +13,8 @@ If scoring and benchmarking are required, you will need to complete the relevant
 
 Having changed code, once it has been tested locally, it can be loaded development or production servers following this guide ==> [Deploying Updates](https://github.com/langcog/web-cdi/wiki/Deploy-Changes-to-Development-and-Production-Servers)to the 
 
+To add gift card [Add Gift Card Type](https://github.com/langcog/web-cdi/wiki/Adding-Gift-Card)
+
 ## TODO
 
 Creating Local Environment 
