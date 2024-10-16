@@ -1,10 +1,22 @@
 # Instructions for getting web-cdi to work locally
 
-Locally, the site is run under docker.  Within web-cdi main directory create an `.env` file.  There are a number of settings you want here which are read by `webcdi/settings/local-settings.py`.  Refer to this file and add settings as required.
+Locally, the site is run under docker.  Within web-cdi main directory create an `.env` file.  There are a number of settings you want here which are read by `webcdi/settings.py`.  Refer to this [page](https://github.com/langcog/web-cdi/wiki/.env-file) and add variables as required.
 
 Run locally by building the environment with `docker-compose -f local-docker-compose.yml build`.
-Then run `docker-compose -f local-docker-compose.yml rum --rm web python manage.py collectstatic` (note: this is required even in DEBUG mode for ckeditor and some of the data files used in the templates) 
-Finally, run `docker-compose -f local-docker-compose.yml up`
+Then run `docker-compose -f local-docker-compose.yml run --rm web python manage.py collectstatic` (note: this is required even in DEBUG mode for ckeditor and some of the data files used in the templates).
+
+	docker-compose run web ./manage.py migrate
+	docker-compose run web ./manage.py collectstatic --noinput
+	docker-compose run web ./manage.py 01_populate_instrument_family
+	docker-compose run web ./manage.py 02_populate_instrument
+	docker-compose run web ./manage.py 03_populate_scoring
+	docker-compose run web ./manage.py 04_populate_benchmark
+	docker-compose rum web ./manage.py 05_populate_choices
+	docker-compose run web ./manage.py 06_populate_items
+
+        docker-compose run web ./manage.py createsuperuser
+
+Finally, run `docker-compose -f local-docker-compose.yml up` and login with the superuser credentials you gave
 
 
 ## Using Existing WebCDI database
