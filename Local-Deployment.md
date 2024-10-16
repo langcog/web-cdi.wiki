@@ -2,8 +2,8 @@
 
 Locally, the site is run under docker.  Within web-cdi main directory create an `.env` file.  There are a number of settings you want here which are read by `webcdi/settings.py`.  Refer to this [page](https://github.com/langcog/web-cdi/wiki/.env-file) and add variables as required.
 
-Run locally by building the environment with `docker-compose -f local-docker-compose.yml build`.
-Then run `docker-compose -f local-docker-compose.yml run --rm web python manage.py collectstatic` (note: this is required even in DEBUG mode for ckeditor and some of the data files used in the templates).
+Run locally by building the environment with `docker-compose build`.
+Then run `docker-compose run web python manage.py collectstatic` (note: this is required even in DEBUG mode for ckeditor and some of the data files used in the templates).
 
 	docker-compose run web ./manage.py migrate
 	docker-compose run web ./manage.py collectstatic --noinput
@@ -16,7 +16,7 @@ Then run `docker-compose -f local-docker-compose.yml run --rm web python manage.
 
         docker-compose run web ./manage.py createsuperuser
 
-Finally, run `docker-compose -f local-docker-compose.yml up` and login with the superuser credentials you gave
+Finally, run `docker-compose up` and login with the superuser credentials you gave
 
 
 ## Using Existing WebCDI database
