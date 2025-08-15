@@ -4,11 +4,10 @@ Inclusiong of Dutch CAT instrument and the CAT API.
 
 ## Upgrade Instructions
 
-1. Install the code 
-
-2. Update the .env file to include the url of where the CAT API is installed
-
-3. Run the following 
+1. Pull the latest merge
+2. Run pip install -r requirements.txt
+3. Update the .env file to include the url of where the CAT API is installed
+4. Run the following 
 
 ```
     python ./manage.py migrate --noinput
