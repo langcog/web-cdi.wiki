@@ -1,6 +1,6 @@
 # 1 August 2025
 ## Main Updates
-Inclusiong of Dutch CAT instrument and the CAT API.
+Inclusion of Dutch CAT instrument and the CAT API.
 
 ## Upgrade Instructions
 
