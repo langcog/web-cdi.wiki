@@ -1,31 +1,26 @@
-# Instructions for getting web-cdi to work locally
+_Updated with Claude Opus 5.5 (Nov 2026)._
 
-Locally, the site is run under docker.  Within web-cdi main directory create an `.env` file.  There are a number of settings you want here which are read by `webcdi/settings.py`.  Refer to this [page](https://github.com/langcog/web-cdi/wiki/.env-file) and add variables as required.
+# Running Web-CDI locally
 
-Run locally by building the environment with `docker-compose build`.
-Then run `docker-compose run web python manage.py collectstatic` (note: this is required even in DEBUG mode for ckeditor and some of the data files used in the templates).
+Local development runs in Docker. The maintained instructions are in
+**[DEVELOPMENT.md](https://github.com/langcog/web-cdi/blob/master/DEVELOPMENT.md)**
+in the repository. In short:
 
-	docker-compose run web ./manage.py migrate
-	docker-compose run web ./manage.py collectstatic --noinput
-	docker-compose run web ./manage.py 01_populate_instrument_family
-	docker-compose run web ./manage.py 02_populate_instrument
-	docker-compose run web ./manage.py 03_populate_scoring
-	docker-compose run web ./manage.py 04_populate_benchmark
-	docker-compose rum web ./manage.py 05_populate_choices
-	docker-compose run web ./manage.py 06_populate_items
+```bash
+cp .env.example .env            # then set RDS_PASSWORD to any value
+docker compose build web
+docker compose up -d db web
+docker compose exec web ./manage.py migrate
+docker compose exec web ./manage.py collectstatic --noinput
+make docker-db-populate         # loads instruments, scoring, norms, items
+docker compose exec web ./manage.py createsuperuser
+```
 
-        docker-compose run web ./manage.py createsuperuser
+The site is then at http://localhost:8001 (researcher console `/interface/`,
+admin `/wcadmin/`).
 
-Finally, run `docker-compose up` and login with the superuser credentials you gave
+## Using a copy of real data
 
-
-## Using Existing WebCDI database
-
-If you have access to an existing WebCDI database and want to take a copy of it and use you can simply dump the existing database and load it to your Postgres database then provide the credentials to DATABASES in `secret_settings.py`.
-
-Your commands will be something like
-
-`pg_dump -h [dev db hostname from databases.py] -p 5432 -U [db user] [db name] > file.sql `
-
-`psql -h localhost -d [db name] -U [db user] -f file.sql`
-
+Production data is Stanford Moderate Risk and stays in Google Cloud: don't
+copy it to a laptop. For realistic testing use staging (a scrubbed copy
+behind Google sign-in) or the synthetic data loaded above.

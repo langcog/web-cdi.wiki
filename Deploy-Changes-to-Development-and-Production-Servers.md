@@ -1,9 +1,23 @@
-This page assumes you have pulled the application from github to your PC and wish to deploy from there.
+_Updated with Claude Opus 5.5 (Nov 2026). The AWS Elastic Beanstalk instructions that used to be here (`eb deploy`) are retired: webcdi.org moved to Google Cloud on 2026-11-19._
 
-You will need the AWS elasticbeanstalk API.  Instructions for install can be found here:(https://docs.aws.amazon.com/hands-on/latest/set-up-command-line-elastic-beanstalk/set-up-command-line-elastic-beanstalk.html)
+# Deploying changes
 
-You will also need the IdentityFile web-cdi_011017.pem installed in :~.shh directory.
+Deploys are automatic from GitHub; nobody deploys from their own computer.
 
-Within the WebCDI file structure change directory into webcdi.
+1. Open a pull request against `master`. CI runs the test suite; the browser
+   (Selenium) suite runs nightly and can be run by hand from the Actions tab.
+2. Merge when CI passes (one pull request at a time).
+3. GitHub Actions builds the image and deploys it to **staging** (a private
+   copy of the site behind Google sign-in): it runs migrations, reloads
+   instrument data if any instrument files changed, deploys, and
+   smoke-tests.
+4. The **production** deploy (webcdi.org) then waits for approval in the
+   GitHub `production` environment (currently Mike Frank or Mika Braginsky).
+   Once approved it deploys the same image to production the same way and
+   rolls back automatically if the smoke test fails.
 
-From here you can run `eb deploy webcdi-dev-django4` to deploy to the test environment or `eb deploy webcdi-env-2` to deploy to production.
+If several merges are waiting, cancel the older production runs and approve
+the newest one.
+
+Details (infrastructure, jobs, monitoring, operating production):
+[deploy/README.md](https://github.com/langcog/web-cdi/blob/master/deploy/README.md).

@@ -1,3 +1,44 @@
+_Updated with Claude Opus 5.5 (Nov 2026)._
+
+These notes are for groups running **their own copy** of Web-CDI. webcdi.org
+itself deploys automatically (see [Deploying Updates](https://github.com/langcog/web-cdi/wiki/Deploy-Changes-to-Development-and-Production-Servers)).
+
+# November 2026
+## Main Updates
+- The CAT runs in the browser (jsCat); the separate CAT API and
+  `CAT_API_URL` are no longer needed.
+- Django 5 and updated dependencies; logout is POST-only.
+- Percentiles follow the CDI Advisory Board's rules (interpolation of coarse
+  tables, "<1" and 99 at the ends); CAT summaries use the stored ability
+  estimate. **Rescore after upgrading** (below).
+- Minimum completion time defaults by form (3 minutes for Words & Gestures and
+  Words & Sentences, 2 for others); before it passes, the last page shows a
+  disabled Submit button with a wait message.
+- New translations, a Dutch CAT background form without location, and many
+  fixes (see the site's [changelog page](https://webcdi.org/changelog/)).
+
+## Upgrade Instructions
+1. Pull the latest `master` and install `requirements.txt`, or build
+   `deploy/Dockerfile` (gunicorn, static files served by WhiteNoise).
+2. Check your environment against `.env.example`: `SECRET_KEY` is required
+   when `DEBUG` is off, and `AWS_INSTANCE` should be false unless you use the
+   AWS Secrets Manager setup.
+3. Run:
+
+```
+    python ./manage.py migrate --noinput
+    python ./manage.py collectstatic --noinput
+    python ./manage.py load_instruments
+    python ./manage.py update_summary_data
+```
+
+`load_instruments` runs the numbered `01`–`06` population commands in one
+transaction. `update_summary_data` rescores every completed administration
+(about 15 minutes for 30,000 forms).
+
+4. Schedule `python ./manage.py crontab_scoring` every 10 minutes (scores
+   newly completed forms).
+
 # 1 August 2025
 ## Main Updates
 Inclusion of Dutch CAT instrument and the CAT API.

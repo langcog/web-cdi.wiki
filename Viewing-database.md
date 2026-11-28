@@ -1,13 +1,30 @@
-## Install Psequel
+_Updated with Claude Opus 5.5 (Nov 2026). The old instructions (a desktop SQL client connecting straight to the AWS database) no longer apply._
 
-http://www.psequel.com/
+# Looking at or changing data
 
-Once installed and running, you need to create a new connection to the production (or dev, or local) database. Use the Host, User, Password, and Name for the corresponding database as specified in your databases.py file (obviously not pushed to public repo). Once you connect to the database, you can browse tables and edit rows if necessary. 
+Production data is Stanford Moderate Risk. The production database (Cloud
+SQL) accepts connections only through Google's IAM-authenticated connector,
+not from a desktop client. In practice:
 
-## Common DB Tasks
+- **Most fixes:** the Django admin at https://webcdi.org/wcadmin/ (staff
+  accounts only).
+- **Counts and one-off queries:** run Django code as a one-off Cloud Run job
+  (see "Operating production" in
+  [deploy/README.md](https://github.com/langcog/web-cdi/blob/master/deploy/README.md)).
+  Print aggregates, never participant identifiers.
 
-### Reactivate study if it is accidentally deleted by researcher
-Or, if researcher says they created the study but it does not appear in the drop down: Find the *researcher_UI_study* table by searching for it, and in the 'WHERE clause' field type 'name = [name of study]'. The last column in this table should be called "active". If "active" is False, the study will not show up in the dropdown in the researcher interface. Double click the row and change "active" to True. 
+## Common tasks
 
-### Reuse payment code
-In the *researcher_UI_payment_code* table, empty the hash_id (which links it to an administration) and assignment_date fields. If you want to associate the gift code to another study, change the study_id field. 
+### Restore a group a researcher "deleted"
+Deleting never removes data; it marks the group inactive. In the admin, open
+Studies, find the group by name, tick **active**, and save. The same applies
+to administrations (**is active**).
+
+### Reuse a payment code
+In Payment codes, clear **hash id** (which links the code to an
+administration) and **assignment date**. To move the code to another group,
+change **study**.
+
+### Grant access to an instrument
+Users → the user → Researcher → allowed instruments. Brookes-licensed forms
+(English and Spanish long forms and CAT) also need a Brookes code.

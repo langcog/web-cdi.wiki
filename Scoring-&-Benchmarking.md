@@ -1,3 +1,5 @@
+_Updated with Claude Opus 5.5 (Nov 2026): percentile rules added at the end._
+
 # Scoring
 The scoring is done by simple addition.  Each response meeting the criteria set for a specific Title (I know this language is awkward but it corresponds to the code) will add 1 to the result.  It allows specific questions to be included in multiple Titles. It also allows multiple responses for a specific question to be included in a single Title.
 
@@ -112,3 +114,27 @@ There is a field in `cdi_forms.instrument_forms` called `scoring_category`. This
 A new table has been created in `researcher_ui.instrumentscore`. This table has a foreign key link to `research_ui.instrument` and includes `title`, `category` and `measure` fields. The `title` is the string that will show in the downloaded data file, the `category` is a semi-colon delimited list of categories (as specified in `cdi_forms.instrument_forms.scoring_category` and `measure` is a semi-colon delimited list of answers that will be used to increment the score.
 
 `researcher_ui.instrumentscore` is populated by running `manage.py populate_scoring`.  This program reads json files found in `cdi_forms.scoring` directory.  The json file contains the `title`, `category` and `measure` for each score to be created. In order to associate the correct json file with the correct instrument, the field `scoring_json` in `instruments.json` specifies the path to the scoring mechanism to use for each instrument.
+
+# Percentiles (since 2026)
+
+Percentiles follow rules set by Virginia Marchman for the CDI Advisory Board
+(issue #686), implemented in `cdi_forms/scores.py` and covered by tests in
+`cdi_forms/tests/tests_scoring/`:
+
+- Tables with every percentile from 1 to 99 are used as published.
+- Coarse tables (5, 10, …, 95, 99) are filled in linearly at 1-point steps.
+- Below the lowest published percentile (the 5th), the slope between the 5th
+  and 10th is extended to set the 1st; a score below that is reported as
+  `<1`. The top is 99.
+- When several percentiles share a raw score, the highest is used.
+- Sex-specific percentiles for a child not recorded as male or female are
+  "not computed".
+- A score with no 1–99 rows has no norms and no percentile.
+- CAT forms are scored from the stored ability estimate (theta); "Total
+  Produced" is the estimated number of words at the child's theta percentile.
+- Ages outside a table's range are clamped to its nearest age; adjusted
+  percentiles also correct for prematurity.
+
+After changing scoring or benchmark files, reload instruments and rescore
+(`update_summary_data`).
+

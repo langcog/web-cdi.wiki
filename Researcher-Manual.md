@@ -1,3 +1,5 @@
+_Updated with Claude Opus 5.5 (Nov 2026): web address and minimum time._
+
 # Administering the MacArthur-Bates Communicative Development Inventories online
 A Technical Manual for Users of Web-CDI
 
@@ -17,12 +19,12 @@ A Technical Manual for Users of Web-CDI
 4. [Table of Administrations](https://github.com/langcog/web-cdi/wiki/Researcher-Manual#table-of-administrations)
 
 ## Register a Researcher Account
-Register for an account at [https://webcdi.stanford.edu/registration/register/](https://webcdi.stanford.edu/registration/register/)
+Register for an account at [https://webcdi.org/accounts/register/](https://webcdi.org/accounts/register/)
 
 Fill in  your full name, email address, and institution. Your registration will be reviewed and approved within a few days. Upon approval, you will receive an email with an activation link. Clicking this will activate your account and allow you to set a password. After this you will be able to create studies and collect data immediately!
 
 ## Logging In
-Go to the [home page](https://webcdi.stanford.edu/) and click on Researcher Login.  Fill in your login credentials and you'll be taken to the Reseacher Interface screen.
+Go to the [home page](https://webcdi.org/) and click on Researcher Login.  Fill in your login credentials and you'll be taken to the Reseacher Interface screen.
 
 You will be able to see 2 sections: a User section and a Study section.  The Study section has a drop down list which contains all your active studies.  It will be empty if this is the first time you've logged in.  
 
@@ -34,7 +36,7 @@ Select New Study and a Add New Study modal will pop up with the following fields
 * **Age Ranger for Study (in months)**: this will auto-populate on selection of the Instrument to default age ranges, but you can then adjust it through use of the slider.  Children with age ranges outside the limits set here will not be able to progress past the background information pages of the administration
 * **#Days Before Expiration**: defaults to 14.  This is the number of days a participant has to complete the form
 * **Measurement units for birthweight (required)**: We can capture birthweight in lbs or kgs (the default is lbs).  If you are using the split background information forms, you must set this to the measurement unit specified within the form.  If you are using the default background information form, you can use either.
-* **Minimum time (minutes) a parent must take to complete the study (default=6) (required)**: Self explanatory
+* **Minimum time (minutes) a parent must take to complete the administration**: leave blank for the default, 3 minutes for Words & Gestures and Words & Sentences and 2 for the short forms and CDI-III (0 means no minimum). Until the time has passed since the form was created, the last page shows the Submit button greyed out with a message saying how many minutes are left. (Updated Nov 2026.)
 * **Waiver of Documentation text (no titles)**: If this field has contents, a Waiver form will appear when the participant first enters the background information pages.  They must confirm they are happy with the Waiver documentation to continue.
 * **Pre-fill data for longitudinal participants?**: This is a drop down list which allows you to select how much data is prefilled on longitudinal studies.
 * **Would you like to pay subjects in the form of Amazon gist cards? (You will need to upload gift card codes under "Update Study")**: Self explanatory.  It should be noted, if you run out of gift codes then participant can still complete the form and will continue through the study and be able to complete it - they will not receive a gift card code.  It is therefore important to limit the number of participants in these studies to the number of gift card codes you have available.  This is done in the next checkbox.
